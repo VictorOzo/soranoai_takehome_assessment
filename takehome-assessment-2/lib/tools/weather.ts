@@ -42,7 +42,6 @@ export const weatherTool = tool({
   description:
     "Get weather forecast data for a location. Use this when the user asks about weather, temperature, rain, wind, or forecasts for any location.",
   
-    // a. Define the tool parameters schema using Zod
   parameters: z.object({
     latitude: z.number().min(-90).max(90).describe("Latitude of the location"),
     longitude: z

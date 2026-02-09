@@ -6,21 +6,18 @@ export const analyzeTool = tool({
   description:
     "Execute Python code for data analysis, calculations, or processing. The LLM writes Python code, and this tool runs it and returns the output.",
 
-  // Step a: Define parameters
   parameters: z.object({
     code: z.string().min(1).describe("Python code to execute"),
   }),
 
-  // Step b–d: Execute Python
   execute: async ({ code }) => {
     try {
       const result = spawnSync("python", ["-c", code], {
-        timeout: 10_000, // 10 seconds
+        timeout: 10_000, 
         encoding: "utf-8",
-        maxBuffer: 10 * 1024 * 1024, // 10MB
+        maxBuffer: 10 * 1024 * 1024, 
       });
 
-      // Handle execution failure (e.g., python not found)
       if (result.error) {
         return {
           stdout: "",
